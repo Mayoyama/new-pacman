@@ -1,0 +1,29 @@
+[project]
+name = "pacman"
+version = "2.1.0"
+description = "A Pac-Man game in Python"
+requires-python = ">=3.12"
+dependencies = [
+    "mazegenerator",
+]
+
+[dependency-groups]
+dev = [
+    "flake8",
+    "mypy",
+    "ruff",
+]
+
+[tool.uv.sources]
+mazegenerator = { path = "installation/mazegenerator-2.1.0-py3-none-any.whl" }
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.lint]
+preview = true
+select = ["E", "F", "W"]
+
+[[tool.mypy.overrides]]
+module = "mazegenerator.*"
+ignore_missing_imports = true

@@ -1,0 +1,22 @@
+{
+    "highscore_filename": "high_scores.json",
+    "level_sizes": [
+        {"width": 10, "height": 10},
+        {"width": 10, "height": 12},
+        {"width": 11, "height": 10},
+        {"width": 12, "height": 14},
+        {"width": 14, "height": 11},
+        {"width": 14, "height": 12},
+        {"width": 13, "height": 14},
+        {"width": 15, "height": 13},
+        {"width": 14, "height": 15},
+        {"width": 16, "height": 16},
+        {"width": 18, "height": 16}
+    ],
+    "first_level_seed": 42,
+    "pacgums_to_cells_ratio": 100,
+    "points_per_pacgum": 10,
+    "points_per_super_pacgum": 40,
+    "points_per_ghost": 200,
+    "level_max_time": 90
+}
