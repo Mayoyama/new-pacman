@@ -27,3 +27,8 @@ class Level:
         """Advance the level by one frame."""
 
         self.player.update_position(self.grid)
+
+    def respawn_player(self) -> None:
+        """Put Pac-Man back on the start cell."""
+
+        self.player = Movement(self.start, speed=3)
