@@ -5,9 +5,9 @@ from collections.abc import Generator
 from contextlib import contextmanager, redirect_stdout
 
 from mazegenerator import MazeGenerator
+from .game_constants import CLOSED_CELL_VALUE
 
 
-CLOSED_CELL_VALUE = 15
 SIZE_WARNING = "maze is too small to add '42'"
 
 

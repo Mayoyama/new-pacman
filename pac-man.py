@@ -3,8 +3,7 @@ from pathlib import Path
 from pacman.game import (
     load_config,
     Config,
-    generate_grid,
-    find_start_cell,
+    Game,
 )
 
 
@@ -19,7 +18,6 @@ if __name__ == "__main__":
 
     try:
         config_path = Path(sys.argv[1])
-
     except (ValueError, IndexError, OSError):
         print(
             "Missing or invalid arguments: {e}. Usage \n"
@@ -31,9 +29,12 @@ if __name__ == "__main__":
 
     config: Config = load_config(config_path)
 
-    size = config.level_sizes[0]
-    grid = generate_grid(size.width, size.height, config.first_level_seed)
-    start = find_start_cell(grid)
+    try:
+        game = Game(config)
+    except Exception as e:
+        print(f"Error generating maze: {e}", file=sys.stderr)
 
-    print(grid)
-    print(start)
+        sys.exit(1)
+
+    print(game.level.grid)
+    print(game.level.start)
